@@ -7,7 +7,7 @@
  "team": "하나캐피탈 준법지원팀",
  "news_title": "Compliance 동향",
  "data_tab": false,
- "telegram": "",
+ "telegram": "hc_compliance_daily",
  "send_at": "08:00",
  "web_url": "https://kimwooyong-hana.github.io/compliance-daily",
  "hub_url": ""
