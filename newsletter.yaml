@@ -4,7 +4,7 @@
 # ─────────────────────────────────────────────────────────────
 
 id: compliance-daily                 # 영문 소문자·숫자·하이픈. 저장소 이름과 같게 (예: finance-daily)
-name: 준법지원팀 Daily Newsletter                 # 뉴스레터 이름 (사이트 제목, 텔레그램 첫 줄 [이름])
+name: Compliance Brief                 # 뉴스레터 이름 (사이트 제목, 텔레그램 첫 줄 [이름])
 cover_word: COMP               # 사이트 바닥 큰 글자 (2~4자)
 description: 캐피탈·여전업권 검사·제재, 내부통제 규제 변화, 금융사고 보도를 평일 오전 8시에 정리합니다.
 frequency_label: 평일 오전 8시

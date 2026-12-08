@@ -1,4 +1,4 @@
-# 편집 지침 — 준법지원팀 Daily Newsletter
+# 편집 지침 — Compliance Brief
 
 > 매일 아침 Claude 예약 작업이 이 파일을 읽고 그대로 따릅니다.
 > 1~2절은 기획 대화(daily-design)에서 팀에 맞게 채우고, 3~5절은 하나캐피탈 공통 규칙입니다.
