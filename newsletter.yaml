@@ -9,7 +9,7 @@ cover_word: COMP               # 사이트 바닥 큰 글자 (2~4자)
 description: 캐피탈·여전업권 검사·제재, 내부통제 규제 변화, 금융사고 보도를 평일 오전 8시에 정리합니다.
 frequency_label: 평일 오전 8시
 team: 하나캐피탈 준법지원팀
-news_title: 검사·내부통제 동향           # 사이트 '이번 호 ○○' 제목
+news_title: Compliance 동향           # 사이트 '이번 호 ○○' 제목
 
 site_url: "https://kimwooyong-hana.github.io/compliance-daily"                 # 예: https://아이디.github.io/finance-daily
 github_repo: "kimwooyong-hana/compliance-daily"              # 예: 아이디/finance-daily
