@@ -1,0 +1,24 @@
+{
+ "schema": "ax-telegram/1",
+ "posts": {
+  "2026-12-08": {
+   "message_id": 2,
+   "hash": "e5d757f2610ba159",
+   "sent_at": "2026-12-08T17:35:50+09:00",
+   "edited_at": null
+  }
+ },
+ "check": {
+  "ok": true,
+  "bot": "@hc_compliance_daily_bot",
+  "chat": "@hc_compliance_daily",
+  "title": "준법지원팀 Daily Newsletter",
+  "subscribers": 2,
+  "error": null,
+  "at": "2026-12-08T17:35:49+09:00"
+ },
+ "last": {
+  "at": "2026-12-08T17:35:50+09:00",
+  "result": "2026-12-08 게시"
+ }
+}
