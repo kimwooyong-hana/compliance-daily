@@ -375,7 +375,7 @@
   @media (min-width:561px){details.mk-src > summary{display:none}}
   @media (max-width:560px){
     article.item{padding-top:24px}
-    article.item.fold:not(.open) dl.pts div.x,article.item.fold:not(.open) .src{display:none}
+    article.item.fold:not(.open) dl.pts div.x{display:none}
     dl.pts{margin-top:8px}
     .more-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--hana-text);cursor:pointer}
     .more-b::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
@@ -643,20 +643,76 @@
   .news-box dl.pts{margin-top:14px}
   .news-box dl.pts div{padding-top:12px;padding-bottom:12px;row-gap:3px}
   .news-box .src{margin-top:12px}
+
+  /* ===== 정비: 머리글·이번 호 요약 ===== */
+  .ih-t{margin:12px 0 0;font-size:18px;line-height:1.5;font-weight:700;color:var(--ink)}
+  .ih-c{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+  .key li a.kp{display:block;color:inherit;text-decoration:none}
+  .key li a.kp p::after{content:"";display:inline-block;width:7px;height:7px;margin-left:10px;border-top:2px solid var(--hana-text);border-right:2px solid var(--hana-text);transform:translateY(-2px) rotate(45deg)}
+  .key li a.kp:hover p{color:var(--hana-text)}
+  .mascot{width:64px;height:100px}
+  /* ===== 정비: 분야별로 모두 펼침 ===== */
+  .nsec,.news-box article.item{scroll-margin-top:calc(var(--hh, 56px) + 60px)}
+  .nsec + .nsec{margin-top:clamp(28px, 3vw, 44px)}
+  .nsec-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:19px;line-height:1.4;font-weight:700;color:var(--ink)}
+  .nsec-h::before{content:"";flex:none;width:4px;height:18px;border-radius:2px;background:var(--hana)}
+  .nsec-h .c{font-size:14px;font-weight:700;color:var(--hana-text)}
+  .nsec-empty{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin:28px 0 0;padding:14px 20px;border-radius:var(--r-md);background:rgba(255,255,255,.6);font-size:14px;line-height:1.6;color:var(--sub);text-align:center}
+  .nsec-empty b{margin-right:8px;font-weight:700;color:var(--ink)}
+  /* ===== 정비: 발행 목록에 제목, 전체 찾기 ===== */
+  .arch li a,.arch-m li a{flex-wrap:wrap;row-gap:2px}
+  .arch li a .t,.arch-m li a .t{flex-basis:100%;font-size:14px;line-height:1.5;font-weight:400;color:var(--sub)}
+  .arch-m li a{padding:12px 0}
+  .arch-all{display:block;padding:14px 0 18px;border-top:1px solid var(--hair);font-size:15px;font-weight:700;color:var(--hana-text);text-decoration:none}
+  .arch-all:hover{text-decoration:underline;text-underline-offset:3px}
+  /* ===== 정비: 지난 호 찾기 ===== */
+  .find{padding-top:8px;padding-bottom:72px;max-width:880px}
+  .find-bar{display:flex;flex-direction:column;gap:12px}
+  .find-bar input{box-sizing:border-box;width:100%;height:48px;padding:0 16px;border:1px solid var(--rule);border-radius:var(--r-sm);background:var(--white);font:inherit;font-size:16px;color:var(--ink)}
+  .find-bar input:focus{outline:2px solid var(--hana);outline-offset:-1px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{min-height:38px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--white);font:inherit;font-size:14px;color:var(--sub);cursor:pointer}
+  .chips button[aria-pressed="true"]{border-color:var(--hana);background:var(--hana);color:#fff;font-weight:700}
+  .find-n{margin:20px 0 8px;font-size:14px;font-weight:700;color:var(--hana-text)}
+  .find-l{margin:0;padding:0;list-style:none}
+  .find-l li{padding:18px 0;border-top:1px solid var(--hair)}
+  .find-l li.none{color:var(--sub)}
+  .find-l .fm{margin:0;font-size:13px;color:var(--sub)}
+  .find-l .fm b{color:var(--hana-text)}
+  .find-l .fh{display:block;margin-top:4px;font-size:17px;line-height:1.5;font-weight:700;color:var(--ink);text-decoration:none}
+  .find-l .fh:hover{color:var(--hana-text);text-decoration:underline;text-underline-offset:3px}
+  .find-l .fi{margin:6px 0 0;font-size:15px;line-height:1.65;color:var(--body)}
+  .find-l .fi span{margin-right:8px;font-size:13px;font-weight:700;color:var(--hana-text)}
+  /* ===== 정비: 받기 안내·바닥 ===== */
+  .cta-card{grid-template-columns:minmax(0,1fr)}
+  .cta-art{display:none}
+  .cta-band{padding-top:clamp(48px, 5vw, 80px)}
+  footer .wrap{padding-top:40px;padding-bottom:32px}
+  .wordmark{margin-top:16px;padding-bottom:.12em;line-height:1.05;font-size:clamp(44px, 9vw, 128px)}
+  @media (max-width:560px){
+    .mascot{width:44px;height:69px}
+    .ih-t{font-size:16px}
+    .nsec-h{font-size:17px;margin-bottom:10px}
+    .jump ul{flex-wrap:wrap;column-gap:16px;row-gap:0}
+    .jump a{min-height:40px}
+    .nsec-empty{margin-top:20px;font-size:13px}
+    .cta-card{padding:20px 16px}
+  }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="site" id="site" href="#"><img class="sym" src="img/symbol.png" width="23" height="24" alt="">Hanacapital Newsletter</a>
+    <a class="site" id="site" href="#"><img class="sym" src="img/symbol.png" width="23" height="24" alt=""><span id="site-t">하나캐피탈</span></a>
     <nav class="views" aria-label="보기">
-      <a id="v-issue" href="#">발행호</a>
+      <a id="v-issue" href="#">오늘 호</a>
+      <a id="v-find" href="#find">지난 호 찾기</a>
       <a id="v-data" href="#data">제도·지정 현황</a>
     </nav>
     <a class="join" id="join" href="#" hidden>구독하기</a>
     <div class="subs">
-      <a class="hd-sub tg-open" id="tg-open" data-tg href="#" target="_blank" rel="noopener" aria-label="텔레그램으로 받기"><svg class="sub-ico hd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3.5 2.8 10.7c-.6.2-.6 1.1 0 1.3l4.6 1.6 1.7 5.4c.2.6.9.7 1.3.3l2.6-2.4 4.6 3.4c.5.4 1.2.1 1.3-.5L21.9 4.4c.1-.6-.4-1.1-.9-.9z"/><path d="m7.4 13.6 9.9-6.2-7 7.4"/></svg><span class="l">텔레그램으로 받기</span><span class="s">텔레그램</span></a>
+      <a class="hd-sub tg-open" id="tg-open" href="#cta-band" data-to="cta-band" aria-label="매일 아침 받기"><svg class="sub-ico hd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3.5 2.8 10.7c-.6.2-.6 1.1 0 1.3l4.6 1.6 1.7 5.4c.2.6.9.7 1.3.3l2.6-2.4 4.6 3.4c.5.4 1.2.1 1.3-.5L21.9 4.4c.1-.6-.4-1.1-.9-.9z"/><path d="m7.4 13.6 9.9-6.2-7 7.4"/></svg><span class="l">매일 아침 받기</span><span class="s">받기</span></a>
     </div>
   </div>
 </header>
@@ -702,26 +758,23 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
   if (!url) return;
   document.querySelectorAll('a[data-tg]').forEach(a => { a.href = url; });
   const lede = document.querySelector('.cta-card .lede'), bub = document.querySelector('.cta-art .bub');
-  if (m.frequency_label && lede) lede.textContent = `${m.frequency_label}, 그날 호의 핵심 요약을 텔레그램 채널 알림으로 보내 드립니다.`;
+  if (m.frequency_label && lede) lede.textContent = `${m.frequency_label}, 그날 호의 핵심 요약을 텔레그램 채널로 보내 드립니다.`;
   const t = /^(\d{1,2}):(\d{2})$/.exec(String(m.send_at || ''));
   if (t && bub) bub.textContent = `${+t[1]}시${t[2] === '00' ? '' : ' ' + (+t[2]) + '분'} 도착!`;
   document.documentElement.classList.remove('no-tg');
 }).catch(() => {});
 </script>
 
-<section class="cta-band" aria-labelledby="cta-t">
+<section class="cta-band" id="cta-band" aria-labelledby="cta-t">
   <div class="wrap">
     <div class="cta-card on-dark">
       <span class="cta-bg" aria-hidden="true"><img class="circuit" src="img/circuit.svg" alt=""></span>
       <div>
-        <h2 class="sh" id="cta-t">텔레그램으로 매일 받기</h2>
-        <p class="lede">평일 오전 8시, 그날 호의 핵심 요약을 텔레그램 채널 알림으로 보내 드립니다.</p>
+        <h2 class="sh" id="cta-t">매일 아침 받기</h2>
+        <p class="lede">평일 오전 8시, 그날 호의 핵심 요약을 텔레그램 채널로 보내 드립니다.</p>
         <div class="cta-act">
           <a class="btn btn-sec" data-tg href="#" target="_blank" rel="noopener"><span class="lbl"><svg class="sub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3.5 2.8 10.7c-.6.2-.6 1.1 0 1.3l4.6 1.6 1.7 5.4c.2.6.9.7 1.3.3l2.6-2.4 4.6 3.4c.5.4 1.2.1 1.3-.5L21.9 4.4c.1-.6-.4-1.1-.9-.9z"/><path d="m7.4 13.6 9.9-6.2-7 7.4"/></svg><span class="l">텔레그램 채널 참여</span><span class="s">채널 참여</span></span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></a>
         </div>
-      </div>
-      <div class="cta-art" aria-hidden="true">
-        <span class="talk"><img src="img/talk.webp" width="480" height="607" alt="" loading="lazy" decoding="async"><span class="bub">8시 도착!</span></span>
       </div>
     </div>
   </div>
@@ -757,7 +810,7 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
   let meta, index, sandbox, regulation;
   // 기사 대표 사진 주소 모음(GitHub 자동 작업이 채움). 없으면 사진 없이 표시
   let thumbs = null;
-  const getThumbs = async () => { if (!thumbs) { try { thumbs = await load('data/thumbs.json'); } catch (e) { thumbs = {}; } } return thumbs; };
+  const getThumbs = async () => { if (!meta.thumbs) return (thumbs = {}); if (!thumbs) { try { thumbs = await load('data/thumbs.json'); } catch (e) { thumbs = {}; } } return thumbs; };
   const picOf = (it) => { const u = it.image || it.sources.map(x => thumbs && thumbs[x.url]).find(Boolean); return u ? String(u).replace(/^http:\/\//, 'https://') : ''; };
 
   function renderMeta(){
@@ -766,6 +819,7 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
     $('nl-desc').textContent = meta.description;
     $('nl-freq').textContent = meta.frequency_label;
     $('nl-team').textContent = meta.team;
+    $('site-t').textContent = meta.team || meta.name;
     $('v-data').hidden = !meta.data_tab;
     if (meta.hub_url) {
       $('site').href = meta.hub_url;
@@ -775,86 +829,89 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
       $('site').removeAttribute('href');
     }
     $('foot').innerHTML = `
-      <p class="wordmark" aria-hidden="true">${esc(meta.cover_word || 'AX')} Daily</p>
-      <div class="ft-bot"><p>본 자료는 언론 보도와 공공기관 발표 자료를 요약·정리한 것으로, 기사 원문의 저작권은 각 언론사에 있습니다.</p>${tgUrl(meta) ? `<p>텔레그램으로 매일 받기: <a class="ft-tg" href="${tgUrl(meta)}" target="_blank" rel="noopener">채널 참여</a></p>` : ''}</div>`;
+      <p class="wordmark" aria-hidden="true">${esc(meta.name)}</p>
+      <div class="ft-bot"><p>본 자료는 언론 보도와 공공기관 발표 자료를 요약·정리한 것으로, 기사 원문의 저작권은 각 언론사에 있습니다.</p><p>${esc(meta.team || '')}</p></div>`;
+    fitWord();
   }
+  // 바닥 큰 글자: 화면 폭을 넘지 않게 글자 크기를 줄임(잘림 방지)
+  function fitWord(){
+    const w = document.querySelector('footer .wordmark'); if (!w) return;
+    w.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(w).fontSize);
+    while (w.scrollWidth > w.clientWidth + 1 && fs > 24) { fs -= 2; w.style.fontSize = fs + 'px'; }
+  }
+  let fwT; window.addEventListener('resize', () => { clearTimeout(fwT); fwT = setTimeout(fitWord, 120); });
 
   function setView(v){
-    $('band').classList.toggle('single', v === 'data');
-    $('side').hidden = v === 'data';
-    $('arch-m').hidden = v === 'data';
-    $('jump').hidden = v === 'data';
-    $('v-issue').toggleAttribute('aria-current', v === 'issue');
-    $('v-data').toggleAttribute('aria-current', v === 'data');
-    if (v === 'issue') $('v-issue').setAttribute('aria-current', 'page');
-    if (v === 'data') $('v-data').setAttribute('aria-current', 'page');
+    $('band').classList.toggle('single', v !== 'issue');
+    $('side').hidden = v !== 'issue';
+    $('arch-m').hidden = v !== 'issue';
+    $('jump').hidden = v !== 'issue';
+    [['v-issue', 'issue'], ['v-find', 'find'], ['v-data', 'data']].forEach(([id, k]) => {
+      if (v === k) $(id).setAttribute('aria-current', 'page'); else $(id).removeAttribute('aria-current');
+    });
   }
 
   /* ---------------- 발행호 ---------------- */
   // 발행 목록은 최근 5개 호까지만
   const weekIssues = () => index.issues.slice(0, 5);
+  const shortTitle = (t) => String(t || '').replace(/^\[[^\]]*\]\s*/, '');
   function renderArchive(current){
     const list = weekIssues();
+    const li = (i) => `<li><a href="#issue-${esc(i.date)}" ${i.date === current ? 'aria-current="page"' : ''}><span class="d num">${esc(dateLabel(i.date))}</span><span class="lb">${esc(label(i))}</span>${i.title ? `<span class="t">${esc(shortTitle(i.title))}</span>` : ''}</a></li>`;
+    const all = `<a class="arch-all" href="#find">지난 호 전체 찾기 →</a>`;
     const wide = !window.matchMedia('(max-width:860px)').matches;
-    $('side').innerHTML = `<details class="arch"${wide ? ' open' : ''}><summary id="h-archive">발행 목록</summary><ol>${list.map(i => `
-      <li><a href="#issue-${esc(i.date)}" ${i.date === current ? 'aria-current="page"' : ''}><span class="d num">${esc(dateLabel(i.date))}</span><span class="lb">${esc(label(i))}</span></a></li>`).join('')}</ol></details>`;
+    $('side').innerHTML = `<details class="arch"${wide ? ' open' : ''}><summary id="h-archive">발행 목록</summary><ol>${list.map(li).join('')}</ol>${all}</details>`;
     $('side').setAttribute('aria-labelledby', 'h-archive');
-    $('arch-m').innerHTML = `<h3 id="h-archive-m">발행 목록</h3><ol>${list.map(i => `
-      <li><a href="#issue-${esc(i.date)}" ${i.date === current ? 'aria-current="page"' : ''}><span class="d num">${esc(dateLabel(i.date))}</span><span class="lb">${esc(label(i))}</span></a></li>`).join('')}</ol>`;
+    $('arch-m').innerHTML = `<h3 id="h-archive-m">발행 목록</h3><ol>${list.map(li).join('')}</ol>${all}`;
   }
 
-  let curTab = null;
-  function selectTab(id){
-    curTab = id;
-    document.querySelectorAll('#news [role="tab"]').forEach(t => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-    document.querySelectorAll('#news .tabp').forEach(p => { p.hidden = p.id !== `tp-${id}`; });
-    markJump();
-  }
+  // 주요 소식 한 줄과 가장 많이 겹치는 기사(두 글자 묶음 기준)를 찾아 연결
+  const bigr = (s) => { const t = String(s).replace(/[\s·,.…'"‘’“”()\[\]]/g, ''); const g = new Set(); for (let i = 0; i < t.length - 1; i++) g.add(t.slice(i, i + 2)); return g; };
+  const aid = (sid, i) => `a-${sid}-${i}`;
+  const KEEP = new Set(['주요 내용', '시사점']);
 
   function renderIssue(is){
-    const items = (sec) => sec.items.length ? sec.items.map(it => `
-      <article class="item${it.points.length > 1 ? ' fold' : ''}">
+    const secs = is.sections.filter(sec => sec.items.length), empty = is.sections.filter(sec => !sec.items.length);
+    const total = secs.reduce((n, sec) => n + sec.items.length, 0);
+    const items = (sec) => sec.items.map((it, n) => {
+      const keep = (p, j) => j === 0 || KEEP.has(p.label);
+      const folded = it.points.filter((p, j) => !keep(p, j)).map(p => p.label);
+      return `
+      <article class="item${folded.length ? ' fold' : ''}" id="${esc(aid(sec.id, n))}">
         <div class="it-h${picOf(it) ? ' im' : ''}"><h4><a href="${esc(it.sources[0].url)}">${esc(it.headline)}</a></h4>${picOf(it) ? `<a class="thumb" href="${esc(it.sources[0].url)}" tabindex="-1" aria-hidden="true"><img src="${esc(picOf(it))}" alt="" width="120" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>` : ''}</div>
-        <dl class="pts">${it.points.map((p, i) => `<div${i ? ' class="x"' : ''}><dt>${esc(p.label)}</dt><dd>${hlText(p)}</dd></div>`).join('')}</dl>
-        ${it.points.length > 1 ? `<button type="button" class="more-b" aria-expanded="false" data-l="${esc(it.points.slice(1).map(p => p.label).join('·'))} 보기">${esc(it.points.slice(1).map(p => p.label).join('·'))} 보기</button>` : ''}
+        <dl class="pts">${it.points.map((p, j) => `<div${keep(p, j) ? '' : ' class="x"'}><dt>${esc(p.label)}</dt><dd>${hlText(p)}</dd></div>`).join('')}</dl>
+        ${folded.length ? `<button type="button" class="more-b" aria-expanded="false" data-l="${esc(folded.join('·'))} 보기">${esc(folded.join('·'))} 보기</button>` : ''}
         <p class="src">출처: ${it.sources.map(s => `<a href="${esc(s.url)}">${esc(s.outlet)}</a>(${esc(srcDate(s.published_at))})`).join(', ')}</p>
-      </article>`).join('') : `<p class="empty">${esc(sec.empty_note || '해당 기간 중 관련 보도 없음')}</p>`;
+      </article>`;
+    }).join('');
+
+    const pool = secs.flatMap(sec => sec.items.map((it, n) => ({id: aid(sec.id, n), g: bigr(`${it.headline} ${it.org || ''} ${it.points[0] ? it.points[0].text : ''}`)})));
+    const target = (k) => { const kg = bigr(k); let best = null, bs = 0; for (const a of pool) { let c = 0; kg.forEach(x => { if (a.g.has(x)) c++; }); if (c > bs) { bs = c; best = a; } } return bs >= 3 ? best.id : null; };
 
     $('head').innerHTML = `
       <div class="issue-head"><h2 class="num">${esc(dateLabel(is.issue_date))}</h2><span>${esc(label(is))}</span><button type="button" class="prev" data-to="arch-m">지난 호</button></div>
+      ${is.title ? `<p class="ih-t">${esc(shortTitle(is.title))}</p>` : ''}
+      <p class="ih-c">기사 ${total}건${secs.length ? ' · ' + secs.map(sec => `${esc(sec.title)} ${sec.items.length}`).join(' · ') : ''}</p>
       <section class="key" aria-labelledby="h-key">
         <h3 id="h-key">주요 소식</h3>
-        <ol>${is.key_points.map((k, i) => `<li><span class="n num" aria-hidden="true">${i + 1}</span><p>${esc(k)}</p></li>`).join('')}</ol>
+        <ol>${is.key_points.map((k, i) => { const t = target(k); return `<li><span class="n num" aria-hidden="true">${i + 1}</span>${t ? `<a class="kp" href="#${esc(t)}" data-to="${esc(t)}"><p>${esc(k)}</p></a>` : `<p>${esc(k)}</p>`}</li>`; }).join('')}</ol>
       </section>`;
 
-    const first = (is.sections.find(sec => sec.items.length) || is.sections[0] || {}).id;
-    const many = (n) => n === 1 ? ' one' : n === 0 ? ' none' : '';
+    const many = (n) => n === 1 ? ' one' : '';
     $('issue').innerHTML = `
       <section class="sec" id="mk" aria-labelledby="h-mk" hidden></section>
       <section class="news" aria-labelledby="h-news">
         <div class="news-box" id="news">
           <div class="news-h"><h2 class="sh" id="h-news">이번 호 ${esc(meta.news_title || '주요 동향')}</h2></div>
-          <div class="tabs"><div class="seg" role="tablist" aria-label="동향 구분">${is.sections.map(sec => `
-            <button type="button" role="tab" id="tb-${esc(sec.id)}" aria-controls="tp-${esc(sec.id)}" aria-selected="${sec.id === first}" tabindex="${sec.id === first ? 0 : -1}" data-tab="${esc(sec.id)}">${esc(sec.title)}<span class="c num">${sec.items.length}건</span></button>`).join('')}
-          </div></div>
-          ${is.sections.map(sec => `
-          <div class="tabp" role="tabpanel" id="tp-${esc(sec.id)}" aria-labelledby="tb-${esc(sec.id)}" tabindex="0"${sec.id === first ? '' : ' hidden'}>
-            <h3 class="sr">${esc(sec.title)}</h3>
+          ${secs.map(sec => `
+          <section class="nsec" id="s-${esc(sec.id)}" aria-labelledby="sh-${esc(sec.id)}">
+            <h3 class="nsec-h" id="sh-${esc(sec.id)}"><span class="tt">${esc(sec.title)}</span><span class="c num">${sec.items.length}건</span></h3>
             <div class="sec-b${many(sec.items.length)}">${items(sec)}</div>
-          </div>`).join('')}
+          </section>`).join('')}
+          ${empty.length ? `<p class="nsec-empty">${empty.map(sec => `<span><b>${esc(sec.title)}</b>${esc(sec.empty_note || '해당 기간 중 관련 보도 없음')}</span>`).join('')}</p>` : ''}
         </div>
       </section>`;
-    const tabs = [...$('issue').querySelectorAll('[role="tab"]')];
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => selectTab(t.dataset.tab));
-      t.addEventListener('keydown', (e) => {
-        const k = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!k && e.key !== 'Home' && e.key !== 'End') return;
-        e.preventDefault();
-        const n = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : tabs[(i + k + tabs.length) % tabs.length];
-        selectTab(n.dataset.tab); n.focus();
-      });
-    });
-    // 사진을 못 불러오면 칸을 지우고 제목을 넓게
     $('issue').querySelectorAll('.thumb img').forEach(im => im.addEventListener('error', () => { const h = im.closest('.it-h'); im.closest('.thumb').remove(); h.classList.remove('im'); }));
     $('issue').querySelectorAll('.more-b').forEach(b => b.addEventListener('click', () => {
       const open = b.closest('article').classList.toggle('open');
@@ -868,9 +925,9 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
     try {
       const [is] = await Promise.all([load(`data/issues/${date}.json`), getThumbs()]);
       renderIssue(is);
-      curTab = (document.querySelector('#news [aria-selected="true"]') || {}).dataset?.tab || null;
       renderJump();
       showMarket(date);
+      if (pendingAid) { const id = pendingAid; pendingAid = null; setTimeout(() => goTo(id), 60); }
     } catch (e) {
       $('head').innerHTML = '<p class="status">발행물을 불러오지 못했습니다. 잠시 후 다시 열어 주시기 바랍니다.</p>';
       $('issue').innerHTML = '';
@@ -1075,22 +1132,62 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
   // 시장 지표 → 동향 탭(구분별)으로 이동. 동향을 누르면 그 탭을 고르고 상자로 내려감
   let jumpAt = null;
   function markJump(){
-    $('jump-l').querySelectorAll('a').forEach(a => a.setAttribute('aria-current', jumpAt === 'mk' ? a.dataset.to === 'mk' : jumpAt === 'news' && a.dataset.tab === curTab));
-    const cur = $('jump-l').querySelector('a[aria-current="true"]');
-    if (cur) cur.scrollIntoView({block: 'nearest', inline: 'nearest'});
+    $('jump-l').querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.dataset.to === jumpAt));
   }
   function renderJump(){
-    const mk = $('mk'), tabs = [...document.querySelectorAll('#news [role="tab"]')];
-    $('jump-l').innerHTML = (mk && !mk.hidden ? `<li><a href="#" data-to="mk">주요 시장 지표</a></li>` : '') + tabs.map(t =>
-      `<li><a href="#" data-to="news" data-tab="${esc(t.dataset.tab)}">${esc(t.firstChild.textContent.trim())} <span class="num">${esc(t.querySelector('.c').textContent)}</span></a></li>`).join('');
-    $('jump-l').querySelectorAll('a').forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); if (a.dataset.tab) selectTab(a.dataset.tab); goTo(a.dataset.to); }));
+    const mk = $('mk'), ss = [...document.querySelectorAll('#news .nsec')];
+    $('jump-l').innerHTML = (mk && !mk.hidden ? `<li><a href="#" data-to="mk">주요 시장 지표</a></li>` : '') + ss.map(sec =>
+      `<li><a href="#" data-to="${esc(sec.id)}">${esc(sec.querySelector('.tt').textContent)} <span class="num">${esc(sec.querySelector('.c').textContent)}</span></a></li>`).join('');
     if (jumpObs) jumpObs.disconnect();
     jumpObs = new IntersectionObserver((ents) => {
       for (const en of ents) if (en.isIntersecting) { jumpAt = en.target.id; markJump(); }
-    }, {rootMargin: `-${(wideQ.matches ? hdr.offsetHeight : 0) + 64}px 0px -70% 0px`});
-    [mk, $('news')].forEach(s => s && !s.hidden && jumpObs.observe(s));
+    }, {rootMargin: `-${(wideQ.matches ? hdr.offsetHeight : 0) + 64}px 0px -60% 0px`});
+    [mk, ...ss].forEach(x => x && !x.hidden && jumpObs.observe(x));
   }
-  document.addEventListener('click', (e) => { const b = e.target.closest('.issue-head .prev'); if (b) goTo(b.dataset.to); });
+  // data-to가 있는 링크·버튼은 주소를 바꾸지 않고 그 자리로 이동
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-to]'); if (!b) return; e.preventDefault(); goTo(b.dataset.to); });
+
+  /* ---------------- 지난 호 찾기 ---------------- */
+  let pendingAid = null, findAll = null, findSec = '', findQ = '';
+  async function showFind(){
+    setView('find');
+    $('head').innerHTML = `<div class="issue-head"><h2>지난 호 찾기</h2><span class="num">${index.issues.length}개 호</span></div>
+      <p class="ih-c">분야를 고르거나 기관·키워드(예: 책무구조도, 금감원, 횡령)를 입력하면 지난 기사를 모아 봅니다.</p>`;
+    $('issue').innerHTML = '<div class="wrap find"><p class="status">불러오는 중입니다.</p></div>';
+    if (!findAll) {
+      const iss = await Promise.all(index.issues.map(i => load(`data/issues/${i.date}.json`).catch(() => null)));
+      findAll = [];
+      iss.filter(Boolean).forEach(is => is.sections.forEach(sec => sec.items.forEach((it, n) => {
+        const imp = (it.points.find(p => p.label === '시사점') || {}).text || '';
+        findAll.push({date: is.issue_date, no: label(is), sid: sec.id, st: sec.title, it, imp, id: aid(sec.id, n),
+          hay: [it.headline, it.org, ...it.points.map(p => p.text), ...it.sources.map(x => x.outlet)].join(' ').toLowerCase()});
+      })));
+    }
+    const secsAll = [...new Map(findAll.map(r => [r.sid, r.st])).entries()];
+    $('issue').innerHTML = `<div class="wrap find">
+      <div class="find-bar">
+        <input type="search" id="find-q" placeholder="기관·키워드 검색" aria-label="기관·키워드 검색" value="${esc(findQ)}">
+        <div class="chips" role="group" aria-label="분야">${[['', '전체'], ...secsAll].map(([id, t]) => `<button type="button" data-sec="${esc(id)}" aria-pressed="${id === findSec}">${esc(t)}</button>`).join('')}</div>
+      </div>
+      <p class="find-n" id="find-n" aria-live="polite"></p>
+      <ol class="find-l" id="find-l"></ol></div>`;
+    const draw = () => {
+      const q = findQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rows = findAll.filter(r => (!findSec || r.sid === findSec) && q.every(w => r.hay.includes(w)));
+      $('find-n').textContent = `기사 ${rows.length}건`;
+      $('find-l').innerHTML = rows.map(r => `<li>
+        <p class="fm num">${esc(dateLabel(r.date))} · ${esc(r.no)} · <b>${esc(r.st)}</b>${r.it.org ? ' · ' + esc(r.it.org) : ''}</p>
+        <a class="fh" href="#issue-${esc(r.date)}" data-aid="${esc(r.id)}">${esc(r.it.headline)}</a>
+        ${r.imp ? `<p class="fi"><span>시사점</span>${esc(r.imp)}</p>` : ''}
+      </li>`).join('') || '<li class="none">조건에 맞는 기사가 없습니다.</li>';
+    };
+    draw();
+    $('find-q').addEventListener('input', (e) => { findQ = e.target.value; draw(); });
+    $('issue').querySelectorAll('.chips button').forEach(b => b.addEventListener('click', () => {
+      findSec = b.dataset.sec; $('issue').querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw();
+    }));
+    $('find-l').addEventListener('click', (e) => { const a = e.target.closest('a[data-aid]'); if (a) pendingAid = a.dataset.aid; });
+  }
 
   /* ---------------- 제도·지정 현황 ---------------- */
   const CAT_COLOR = {A: '#009178', B: '#73C2B5'};
@@ -1389,6 +1486,7 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
 
   async function route(){
     if (location.hash === '#data' && meta.data_tab) return showData();
+    if (location.hash === '#find') return showFind();
     const m = /^#issue-(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
     const date = m && index.issues.some(i => i.date === m[1]) ? m[1] : index.issues[0].date;
     $('v-issue').href = `#issue-${index.issues[0].date}`;
