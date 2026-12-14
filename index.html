@@ -427,6 +427,16 @@
   .jump{background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom-color:rgba(0,0,0,.08)}
   @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header.top,.jump{background:rgba(255,255,255,.94)}}
   .news-box{scroll-margin-top:56px}
+  /* 교육자료: data/edu/<발행일>.json 이 있는 날만 이번 호 아래에 표시 */
+  .edu-box{max-width:1328px;margin:24px clamp(8px, 4vw - 2px, 56px) 0;padding:clamp(28px, 3vw + 12px, 48px) clamp(12px, 3.4vw, 48px);border-radius:var(--r-lg);background:var(--white);border:1px solid var(--rule)}
+  .edu-box h2{margin:0 0 4px;font-size:24px;line-height:1.35;font-weight:700;color:var(--ink)}
+  .edu-box .edu-c{margin:0 0 8px;font-size:15px;color:var(--sub)}
+  .edu-box figure{margin:28px auto 0;max-width:860px}
+  .edu-box figcaption{margin:0 0 12px;font-size:17px;line-height:1.6;font-weight:700;color:var(--ink)}
+  .edu-box figcaption .n{color:var(--hana-text);margin-right:6px}
+  .edu-box figure a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--hair)}
+  .edu-box figure img{display:block;width:100%;height:auto}
+  .edu-box .edu-o{margin:8px 0 0;font-size:13px;color:var(--sub)}
   @media (min-width:861px){
     header.top{position:sticky;top:0}
     .jump{top:var(--hh)}
@@ -919,12 +929,27 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
     }));
   }
 
+  // 교육자료: data/edu/<발행일>.json 이 있으면 이번 호 소식 아래에 이미지로 붙임(없으면 아무것도 안 함)
+  async function renderEdu(date){
+    let ed;
+    try { ed = await load(`data/edu/${date}.json`); } catch (e) { return; }
+    if ($('issue').dataset.d !== date) return;
+    if (!ed || !Array.isArray(ed.items) || !ed.items.length || !$('issue') || $('issue').querySelector('.edu-box')) return;
+    const box = document.createElement('section');
+    box.className = 'edu-box'; box.id = 'edu'; box.setAttribute('aria-labelledby', 'h-edu');
+    box.innerHTML = `<h2 id="h-edu">${esc(ed.heading || '교육자료')}</h2><p class="edu-c">${ed.items.length}건 · 이미지를 누르면 원본 크기로 열립니다</p>` +
+      ed.items.map((it, i) => `<figure><figcaption><span class="n num">${i + 1}</span>${esc(it.title || '')}</figcaption><a href="${esc(it.image)}" target="_blank" rel="noopener"><img src="${esc(it.image)}" alt="${esc(it.alt || it.title || '')}" loading="lazy" decoding="async"></a></figure>`).join('');
+    $('issue').appendChild(box);
+  }
+
   async function showIssue(date){
     setView('issue');
     renderArchive(date);
     try {
       const [is] = await Promise.all([load(`data/issues/${date}.json`), getThumbs()]);
       renderIssue(is);
+      $('issue').dataset.d = date;
+      renderEdu(date);
       renderJump();
       showMarket(date);
       if (pendingAid) { const id = pendingAid; pendingAid = null; setTimeout(() => goTo(id), 60); }
