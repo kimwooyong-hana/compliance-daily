@@ -431,11 +431,15 @@
   .edu-box{max-width:1328px;margin:24px clamp(8px, 4vw - 2px, 56px) 0;padding:clamp(28px, 3vw + 12px, 48px) clamp(12px, 3.4vw, 48px);border-radius:var(--r-lg);background:var(--white);border:1px solid var(--rule)}
   .edu-box h2{margin:0 0 4px;font-size:24px;line-height:1.35;font-weight:700;color:var(--ink)}
   .edu-box .edu-c{margin:0 0 8px;font-size:15px;color:var(--sub)}
-  .edu-box figure{margin:28px auto 0;max-width:860px}
-  .edu-box figcaption{margin:0 0 12px;font-size:17px;line-height:1.6;font-weight:700;color:var(--ink)}
-  .edu-box figcaption .n{color:var(--hana-text);margin-right:6px}
-  .edu-box figure a{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--hair)}
-  .edu-box figure img{display:block;width:100%;height:auto}
+  .edu-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+  .edu-card{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--white);text-decoration:none;color:var(--ink);transition:border-color .15s}
+  .edu-card:hover{border-color:var(--hana-text)}
+  .edu-card .ph{height:200px;overflow:hidden;background:var(--hana-tint)}
+  .edu-card .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+  .edu-card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .edu-card .t{font-size:17px;line-height:1.55;font-weight:700}
+  .edu-card .t .n{color:var(--hana-text);margin-right:6px}
+  .edu-card .go{margin-top:auto;font-size:15px;font-weight:700;color:var(--hana-text)}
   .edu-box .edu-o{margin:8px 0 0;font-size:13px;color:var(--sub)}
   @media (min-width:861px){
     header.top{position:sticky;top:0}
@@ -937,8 +941,8 @@ fetch('data/meta.json', {cache: 'no-store'}).then(r => r.json()).then(m => {
     if (!ed || !Array.isArray(ed.items) || !ed.items.length || !$('issue') || $('issue').querySelector('.edu-box')) return;
     const box = document.createElement('section');
     box.className = 'edu-box'; box.id = 'edu'; box.setAttribute('aria-labelledby', 'h-edu');
-    box.innerHTML = `<h2 id="h-edu">${esc(ed.heading || '교육자료')}</h2><p class="edu-c">${ed.items.length}건 · 이미지를 누르면 원본 크기로 열립니다</p>` +
-      ed.items.map((it, i) => `<figure><figcaption><span class="n num">${i + 1}</span>${esc(it.title || '')}</figcaption><a href="${esc(it.image)}" target="_blank" rel="noopener"><img src="${esc(it.image)}" alt="${esc(it.alt || it.title || '')}" loading="lazy" decoding="async"></a></figure>`).join('');
+    box.innerHTML = `<h2 id="h-edu">${esc(ed.heading || '교육자료')}</h2><p class="edu-c">${ed.items.length}건 · 자료마다 별도 페이지로 열립니다</p><div class="edu-list">` +
+      ed.items.map((it, i) => `<a class="edu-card" href="edu.html?d=${esc(date)}&amp;n=${i + 1}"><span class="ph"><img src="${esc(it.image)}" alt="" loading="lazy" decoding="async"></span><span class="tx"><span class="t"><span class="n num">${i + 1}</span>${esc(it.title || '')}</span><span class="go">자료 보기 →</span></span></a>`).join('') + '</div>';
     $('issue').appendChild(box);
   }
 
